@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Madhusoodhan Sathya · Agentic AI</title>
+<meta name="description" content="Madhusoodhan Sathya, Senior Technical Lead working on agentic AI. 9+ years building AI systems, a US patent in gait analysis and an ACM publication.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js')</script>
+<style>
+  :root {
+    --paper: #f3f0e8;
+    --paper-2: #ebe7dc;
+    --ink: #121211;
+    --ink-2: #3d3c38;
+    --muted: #7a776e;
+    --rule: #d9d4c7;
+    --signal: #ff4f1f;
+    --night: #0f0f0e;
+    --night-2: #1a1a18;
+    --display: "Instrument Serif", Georgia, serif;
+    --sans: "Geist", -apple-system, "Helvetica Neue", Arial, sans-serif;
+    --mono: "Geist Mono", ui-monospace, Menlo, monospace;
+    --wrap: 1180px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.6 var(--sans); }
+  a { color: inherit; }
+  .wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 32px; }
+  .label { font: 500 0.72rem/1 var(--mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+
+  /* Nav */
+  nav.top { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--paper) 88%, transparent);
+            backdrop-filter: blur(8px); border-bottom: 1px solid transparent; transition: border-color .3s; }
+  nav.top.scrolled { border-bottom-color: var(--rule); }
+  nav.top .wrap { display: flex; align-items: center; justify-content: space-between; height: 62px; }
+  .mark { font: 1.5rem/1 var(--display); text-decoration: none; letter-spacing: -0.01em; }
+  .mark i { color: var(--signal); font-style: normal; }
+  nav.top ul { display: flex; gap: 28px; list-style: none; margin: 0; padding: 0; font-size: 0.9rem; }
+  nav.top ul a { text-decoration: none; color: var(--ink-2); }
+  nav.top ul a:hover { color: var(--ink); }
+  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px; border-radius: 999px;
+         font: 500 0.9rem/1 var(--sans); text-decoration: none; border: 1px solid var(--ink); transition: background .2s, color .2s; }
+  .btn.solid { background: var(--ink); color: var(--paper); }
+  .btn.solid:hover { background: var(--signal); border-color: var(--signal); }
+  .btn.ghost:hover { background: var(--ink); color: var(--paper); }
+  .btn svg { width: 15px; height: 15px; }
+  nav.top .btn { padding: 8px 14px; font-size: 0.82rem; }
+
+  /* Hero */
+  .hero { padding: 56px 0 40px; }
+  .hero .wrap { display: grid; grid-template-columns: 1.05fr 1fr; gap: 56px; align-items: center; }
+  .hero h1 { font: 400 clamp(3.4rem, 7.4vw, 6.4rem)/0.92 var(--display); letter-spacing: -0.025em; margin: 18px 0 0; }
+  .hero h1 em { color: var(--signal); }
+  .hero .lede { font-size: 1.12rem; line-height: 1.55; color: var(--ink-2); max-width: 520px; margin: 28px 0 0; }
+  .hero .cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+  .socials { display: flex; gap: 18px; margin-top: 26px; align-items: center; }
+  .socials a { display: inline-flex; align-items: center; gap: 7px; font-size: 0.86rem; color: var(--ink-2); text-decoration: none; }
+  .socials a:hover { color: var(--signal); }
+  .socials svg { width: 16px; height: 16px; fill: currentColor; }
+
+  .viewport { position: relative; background: var(--night); border-radius: 18px; aspect-ratio: 4 / 4.4; overflow: hidden;
+              color: #d8d5cc; cursor: grab; touch-action: pan-y; }
+  .viewport:active { cursor: grabbing; }
+  .viewport canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  .hud { position: absolute; left: 18px; right: 18px; font: 0.7rem/1.5 var(--mono); letter-spacing: 0.04em; pointer-events: none; }
+  .hud.t { top: 16px; display: flex; justify-content: space-between; }
+  .hud.b { bottom: 14px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; border-top: 1px solid #2a2a27; padding-top: 10px; }
+  .hud .k { color: #77746b; display: block; }
+  .hud .v { color: #f3f0e8; }
+  .hud .rec::before { content: ""; display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--signal);
+                      margin-right: 7px; vertical-align: 1px; animation: blink 1.6s infinite; }
+  .event { position: absolute; top: 44px; left: 18px; font: 500 0.72rem/1 var(--mono); color: var(--signal);
+           letter-spacing: 0.06em; text-transform: uppercase; opacity: 0; transition: opacity .25s; pointer-events: none; }
+  .event.on { opacity: 1; }
+  .caption { font-size: 0.82rem; color: var(--muted); margin-top: 12px; }
+  @keyframes blink { 50% { opacity: .25; } }
+
+  /* Numbers */
+  .numbers { border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); margin-top: 40px; }
+  .numbers .wrap { display: grid; grid-template-columns: repeat(5, 1fr); }
+  .num { padding: 26px 22px 24px 0; }
+  .num + .num { padding-left: 22px; border-left: 1px solid var(--rule); }
+  .num b { display: block; font: 400 2.9rem/1 var(--display); letter-spacing: -0.02em; }
+  .num span { display: block; font-size: 0.86rem; color: var(--ink-2); margin-top: 8px; line-height: 1.4; }
+
+  /* Sections */
+  section.block { padding: 110px 0 0; }
+  .head { display: grid; grid-template-columns: 1fr 1.4fr; gap: 56px; align-items: end; margin-bottom: 48px; }
+  .head h2 { font: 400 clamp(2.4rem, 4.6vw, 3.8rem)/1 var(--display); letter-spacing: -0.02em; margin: 14px 0 0; }
+  .head h2 em { color: var(--signal); }
+  .head p { color: var(--ink-2); margin: 0; max-width: 560px; font-size: 1.04rem; }
+
+  /* Agentic */
+  .agentic { display: grid; grid-template-columns: 1.25fr 1fr; gap: 24px; }
+  .card { background: #fbfaf6; border: 1px solid var(--rule); border-radius: 16px; padding: 28px; }
+  .card h3 { font: 400 1.75rem/1.1 var(--display); margin: 10px 0 10px; letter-spacing: -0.01em; }
+  .card p { color: var(--ink-2); margin: 0; font-size: 0.97rem; }
+  .card.dark { background: var(--night); border-color: var(--night); color: #e9e6dd; }
+  .card.dark p { color: #b9b5aa; }
+  .card.dark .label { color: #8a867b; }
+  .pipe { width: 100%; height: auto; margin-top: 22px; display: block; }
+  .pipe .node rect { fill: #1d1d1b; stroke: #3a3a36; }
+  .pipe .node.hot rect { stroke: var(--signal); }
+  .pipe text { font: 500 11.5px var(--mono); fill: #e9e6dd; }
+  .pipe text.sub { font: 400 10px var(--mono); fill: #8a867b; }
+  .pipe .flow { fill: none; stroke: #55534c; stroke-width: 1.4; stroke-dasharray: 3 7; animation: flow 1.2s linear infinite; }
+  .pipe .flow.hot { stroke: var(--signal); }
+  .pipe .pulse { fill: var(--signal); }
+  @keyframes flow { to { stroke-dashoffset: -20; } }
+  .stack { display: grid; gap: 24px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 16px; font: 0.76rem/1.4 var(--mono); color: var(--muted); }
+  .award { display: inline-flex; align-items: center; gap: 8px; margin-top: 16px; font: 500 0.78rem/1 var(--mono);
+           color: var(--signal); letter-spacing: 0.04em; }
+  .award::before { content: "★"; font-size: 0.9rem; }
+
+  /* Index */
+  .index { border-top: 1px solid var(--ink); }
+  .index details { border-bottom: 1px solid var(--rule); }
+  .index summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: 56px 1.5fr 1fr 110px 28px;
+                   gap: 16px; align-items: baseline; padding: 22px 0; transition: padding .25s; }
+  .index summary::-webkit-details-marker { display: none; }
+  .index .no { font: 0.78rem var(--mono); color: var(--muted); }
+  .index .name { font: 400 clamp(1.45rem, 2.4vw, 2rem)/1.15 var(--display); letter-spacing: -0.01em; transition: color .2s, transform .25s; }
+  .index .tags { font: 0.78rem/1.4 var(--mono); color: var(--muted); }
+  .index .yr { font: 0.8rem var(--mono); color: var(--ink-2); text-align: right; }
+  .index .plus { font: 1.3rem/1 var(--sans); text-align: right; transition: transform .25s; color: var(--muted); }
+  .index summary:hover .name { color: var(--signal); transform: translateX(6px); }
+  .index details[open] .plus { transform: rotate(45deg); color: var(--signal); }
+  .index .body { display: grid; grid-template-columns: 56px 1.5fr 1fr 138px; gap: 16px; padding: 0 0 26px; }
+  .index .body p { grid-column: 2 / 3; margin: 0; color: var(--ink-2); }
+  .index .body a { grid-column: 3 / 4; font: 0.82rem var(--mono); color: var(--ink); text-decoration: none; align-self: start;
+                   border-bottom: 1px solid var(--signal); justify-self: start; }
+  .index .body a:hover { color: var(--signal); }
+
+  /* Timeline */
+  .timeline { border-top: 1px solid var(--ink); }
+  .job { display: grid; grid-template-columns: 1fr 2fr; gap: 56px; padding: 34px 0; border-bottom: 1px solid var(--rule); }
+  .job .co { font: 400 1.9rem/1.1 var(--display); letter-spacing: -0.01em; }
+  .job .co small { display: block; font: 0.8rem/1.5 var(--mono); color: var(--muted); margin-top: 10px; letter-spacing: 0; }
+  .role + .role { margin-top: 24px; }
+  .role .rt { display: flex; justify-content: space-between; gap: 16px; align-items: baseline; }
+  .role h3 { font-size: 1.02rem; font-weight: 600; margin: 0; }
+  .role .when { font: 0.8rem var(--mono); color: var(--muted); white-space: nowrap; }
+  .role ul { margin: 8px 0 0; padding-left: 18px; color: var(--ink-2); }
+  .role li { margin: 4px 0; }
+  .role li::marker { color: var(--signal); }
+  .more { margin-top: 26px; font-size: 0.92rem; color: var(--ink-2); }
+  .more a { color: var(--ink); text-decoration-color: var(--signal); text-underline-offset: 4px; }
+
+  /* Research */
+  .research { display: grid; grid-template-columns: 1fr 1fr 0.9fr; gap: 24px; }
+  a.paper { text-decoration: none; display: flex; flex-direction: column; justify-content: space-between; min-height: 250px;
+            transition: transform .25s, border-color .25s; }
+  a.paper:hover { transform: translateY(-4px); border-color: var(--ink); }
+  a.paper .go { font: 0.8rem var(--mono); margin-top: 22px; }
+  a.paper .go::after { content: " ↗"; color: var(--signal); }
+  .awards ol { list-style: none; margin: 14px 0 0; padding: 0; }
+  .awards li { display: flex; justify-content: space-between; gap: 12px; padding: 13px 0; border-bottom: 1px solid var(--rule); }
+  .awards li:last-child { border-bottom: 0; }
+  .awards li span:last-child { font: 0.78rem var(--mono); color: var(--muted); white-space: nowrap; }
+
+  /* Lab */
+  .lab { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--ink); }
+  .lab > div { padding: 26px 24px 26px 0; }
+  .lab > div + div { padding-left: 24px; border-left: 1px solid var(--rule); }
+  .lab h3 { font: 500 0.72rem/1 var(--mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin: 0 0 16px; }
+  .lab ul { list-style: none; margin: 0; padding: 0; }
+  .lab li { font: 400 1.35rem/1.45 var(--display); }
+
+  /* Contact */
+  footer { background: var(--night); color: var(--paper); margin-top: 120px; padding: 96px 0 36px; }
+  footer .big { font: 400 clamp(2.6rem, 6.6vw, 5.6rem)/1 var(--display); letter-spacing: -0.02em; margin: 18px 0 0; }
+  footer .big a { text-decoration: none; background: linear-gradient(var(--signal), var(--signal)) 0 100% / 0 2px no-repeat;
+                  transition: background-size .4s; }
+  footer .big a:hover { background-size: 100% 2px; }
+  footer .label { color: #8a867b; }
+  footer .row { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 40px; }
+  footer .btn { border-color: #3a3a36; color: var(--paper); }
+  footer .btn:hover { background: var(--paper); color: var(--night); border-color: var(--paper); }
+  footer .btn svg { fill: currentColor; }
+  footer .base { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; border-top: 1px solid #2a2a27;
+                 margin-top: 80px; padding-top: 22px; font: 0.76rem var(--mono); color: #77746b; }
+
+  /* Reveal */
+  .js .rv { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s ease; }
+  .js .rv.in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) {
+    .js .rv { opacity: 1; transform: none; transition: none; }
+    .pipe .flow, .hud .rec::before { animation: none; }
+    html { scroll-behavior: auto; }
+  }
+
+  /* Responsive */
+  @media (max-width: 980px) {
+    .hero .wrap, .head, .agentic, .job { grid-template-columns: 1fr; gap: 28px; }
+    .research { grid-template-columns: 1fr 1fr; }
+    .research .awards { grid-column: 1 / -1; }
+    .numbers .wrap { grid-template-columns: repeat(3, 1fr); }
+    .num:nth-child(4) { border-left: 0; padding-left: 0; }
+    .num:nth-child(n+4) { border-top: 1px solid var(--rule); }
+    .lab { grid-template-columns: 1fr 1fr; }
+    .lab > div:nth-child(3) { border-left: 0; padding-left: 0; }
+    .lab > div:nth-child(n+3) { border-top: 1px solid var(--rule); }
+    nav.top ul { display: none; }
+  }
+  @media (max-width: 640px) {
+    .wrap { padding: 0 20px; }
+    .hero { padding-top: 32px; }
+    section.block { padding-top: 80px; }
+    .numbers .wrap { grid-template-columns: 1fr 1fr; }
+    .num, .num + .num { padding: 20px 14px 18px 0; border-left: 0; }
+    .num:nth-child(even) { padding-left: 16px; border-left: 1px solid var(--rule); }
+    .num:nth-child(n+3) { border-top: 1px solid var(--rule); }
+    .num b { font-size: 2.3rem; }
+    .research, .lab { grid-template-columns: 1fr; }
+    .lab > div, .lab > div + div { padding: 22px 0; border-left: 0; }
+    .lab > div + div { border-top: 1px solid var(--rule); }
+    .index summary { grid-template-columns: 34px 1fr 24px; }
+    .index .tags, .index .yr { display: none; }
+    .index .body { grid-template-columns: 34px 1fr; }
+    .index .body p, .index .body a { grid-column: 2; }
+    .viewport { aspect-ratio: 4 / 5; }
+    .hud { font-size: 0.62rem; left: 14px; right: 14px; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="top" id="nav">
+  <div class="wrap">
+    <a class="mark" href="#">MS<i>.</i></a>
+    <ul>
+      <li><a href="#now">Agentic AI</a></li>
+      <li><a href="#work">Work</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#research">Research</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a class="btn ghost" href="Madhusoodhan-Sathya-Resume.pdf" download>Resume
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 4v12m0 0-5-5m5 5 5-5M5 20h14"/></svg></a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <div class="label">Senior Technical Lead · Agentic AI · Chennai</div>
+      <h1>Madhusoodhan<br>Sathya<em>.</em></h1>
+      <p class="lede">I design agentic AI pipelines that automate business workflows and run them well on
+        everything from AMD Instinct GPUs to a laptop. Before agents, I spent eight years teaching machines to
+        see, and hold a US patent for recovering human gait from a single video.</p>
+      <div class="cta">
+        <a class="btn solid" href="mailto:madhusoodhans1412@gmail.com">Get in touch</a>
+        <a class="btn ghost" href="#work">See the work</a>
+      </div>
+      <div class="socials">
+        <a href="https://www.linkedin.com/in/madhusoodhan1412/" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>LinkedIn</a>
+        <a href="https://github.com/madhusoodhans" aria-label="GitHub"><svg viewBox="0 0 24 24"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>GitHub</a>
+        <a href="https://patents.google.com/patent/US12303255B1/"><svg viewBox="0 0 24 24"><path d="M14 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/></svg>US Patent</a>
+      </div>
+    </div>
+
+    <div>
+      <div class="viewport" id="viewport" aria-label="Animated 3D skeleton walking, with gait events marked">
+        <canvas id="gait"></canvas>
+        <div class="hud t"><span class="rec">GAIT · 3D POSE</span><span>DRAG TO ROTATE</span></div>
+        <div class="event" id="event">R heel strike</div>
+        <div class="hud b">
+          <div><span class="k">PHASE</span><span class="v" id="h-phase">0.00</span></div>
+          <div><span class="k">CADENCE</span><span class="v">108 spm</span></div>
+          <div><span class="k">L KNEE</span><span class="v" id="h-lk">0°</span></div>
+          <div><span class="k">R KNEE</span><span class="v" id="h-rk">0°</span></div>
+        </div>
+      </div>
+      <div class="caption">A simulated gait cycle: the kind of motion my patented pipeline recovers from one camera.</div>
+    </div>
+  </div>
+
+  <div class="numbers rv">
+    <div class="wrap">
+      <div class="num"><b>9+</b><span>years building AI systems</span></div>
+      <div class="num"><b>92%</b><span>accuracy on 1M+ samples, pose and gait models trained from scratch</span></div>
+      <div class="num"><b>10+</b><span>releases on a 4-year customer project</span></div>
+      <div class="num"><b>15–20</b><span>engineers managed over four years</span></div>
+      <div class="num"><b>1 + 1</b><span>US patent and ACM publication</span></div>
+    </div>
+  </div>
+</header>
+
+<section class="block" id="now">
+  <div class="wrap">
+    <div class="head rv">
+      <div><div class="label">Now</div><h2>Agentic AI, <em>in production shape</em></h2></div>
+      <p>Most of my time goes into agentic pipelines on AMD Instinct MI300X GPUs, and into the way my team builds
+         software: I'm proficient in agentic SDLC and keep testing new agentic models and benchmarks.</p>
+    </div>
+
+    <div class="agentic">
+      <article class="card dark rv">
+        <div class="label">Featured · Agentic pipeline</div>
+        <h3>Receipt and returns validation</h3>
+        <p>Agentic pipelines that validate retail receipts and product-return claims. Decision models handle what
+           they can, vLLM semantic routing sends the rest to the model suited to it, and the result shows customers
+           the cost and time saved.</p>
+        <svg class="pipe" viewBox="0 0 560 230" role="img" aria-label="Pipeline: claim, semantic router, decision model or model pool, verdict">
+          <path class="flow" d="M118 115 H168"/>
+          <path class="flow hot" d="M300 115 C330 115 330 60 360 60"/>
+          <path class="flow" d="M300 115 C330 115 330 170 360 170"/>
+          <path class="flow hot" d="M472 60 C500 60 498 115 510 115"/>
+          <path class="flow" d="M472 170 C500 170 498 115 510 115"/>
+          <g class="node"><rect x="6" y="88" width="112" height="54" rx="10"/><text x="20" y="112">Claim</text><text class="sub" x="20" y="128">receipt / return</text></g>
+          <g class="node hot"><rect x="168" y="82" width="132" height="66" rx="10"/><text x="182" y="108">Semantic router</text><text class="sub" x="182" y="126">vLLM</text></g>
+          <g class="node"><rect x="360" y="34" width="112" height="52" rx="10"/><text x="374" y="57">Decision</text><text class="sub" x="374" y="73">model</text></g>
+          <g class="node"><rect x="360" y="144" width="112" height="52" rx="10"/><text x="374" y="167">Model pool</text><text class="sub" x="374" y="183">by intent</text></g>
+          <circle class="pulse" cx="520" cy="115" r="9"/>
+          <text class="sub" x="482" y="146">verdict</text>
+          <text class="sub" x="470" y="160">+ cost / time</text>
+        </svg>
+      </article>
+
+      <div class="stack">
+        <article class="card rv">
+          <div class="label">Agentic · Industrial safety</div>
+          <h3>Site Safety Watch</h3>
+          <p>An internal agentic pipeline that retrieves safety violations based on rules you can change while it runs.</p>
+        </article>
+        <article class="card rv">
+          <div class="label">Client demos · Hugging Face Spaces</div>
+          <h3>Demos clients could open</h3>
+          <p>Built and hosted client demos on Hugging Face Spaces that drew quick client appreciation.</p>
+          <div class="award">Customer Delight Champion · Nov 2026</div>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="work">
+  <div class="wrap">
+    <div class="head rv">
+      <div><div class="label">Selected work</div><h2>Things I've <em>built and led</em></h2></div>
+      <p>From agent pipelines back to a stereo camera SDK. Open any row for the detail.</p>
+    </div>
+
+    <div class="index rv">
+      <details>
+        <summary><span class="no">01</span><span class="name">Receipt and returns validation</span><span class="tags">Agentic · vLLM · routing</span><span class="yr">2025 –</span><span class="plus">+</span></summary>
+        <div class="body"><span></span><p>Agentic pipelines that validate retail receipts and product-return claims, combining decision models with vLLM semantic routing to show customers the cost and time saved.</p></div>
+      </details>
+      <details>
+        <summary><span class="no">02</span><span class="name">Site Safety Watch</span><span class="tags">Agentic · rules · retrieval</span><span class="yr">2025 –</span><span class="plus">+</span></summary>
+        <div class="body"><span></span><p>An internal agentic pipeline for industrial safety that retrieves violations based on rules that can be changed at run time.</p></div>
+      </details>
+      <details>
+        <summary><span class="no">03</span><span class="name">MotionAI</span><span class="tags">3D · HMR · motion analysis</span><span class="yr">2025 –</span><span class="plus">+</span></summary>
+        <div class="body"><span></span><p>A 3D motion pipeline that uses HMR for body mesh recovery and a framework for motion analysis. I lead the engineering team.</p></div>
+      </details>
+      <details>
+        <summary><span class="no">04</span><span class="name">Cricket LBW review</span><span class="tags">SAM 3 · segmentation</span><span class="yr">2025 –</span><span class="plus">+</span></summary>
+        <div class="body"><span></span><p>A vision demo that reviews LBW decisions in cricket using SAM 3.</p></div>
+      </details>
+      <details>
+        <summary><span class="no">05</span><span class="name">Hand-tracked ping-pong</span><span class="tags">WebGPU · hand tracking</span><span class="yr">2025 –</span><span class="plus">+</span></summary>
+        <div class="body"><span></span><p>A ping-pong game that runs in the browser, controlled by hand tracking and segmentation, with custom kernels ported to WebGPU.</p></div>
+      </details>
+      <details>
+        <summary><span class="no">06</span><span class="name">RetailSentry AI</span><span class="tags">Edge · AMD XDNA · Llama 2</span><span class="yr">2023 – 25</span><span class="plus">+</span></summary>
+        <div class="body"><span></span><p>A smart-checkout pipeline on AMD Ryzen Embedded across CPU, GPU and XDNA NPU, with Llama 2 for real-time alerts, YOLO detection, ResNet product matching and CNN-LSTM shoplifting detection.</p><a href="https://www.amd.com/content/dam/amd/en/documents/resources/case-studies/multicoreware-case-study.pdf">AMD case study ↗</a></div>
+      </details>
+      <details>
+        <summary><span class="no">07</span><span class="name">Pose and gait-event models</span><span class="tags">ViT · MLP · LSTM</span><span class="yr">2023 – 25</span><span class="plus">+</span></summary>
+        <div class="body"><span></span><p>Pose estimation and gait-event estimation models trained from scratch with vision transformers, MLPs and LSTMs, plus their inference, reaching 92% accuracy on 1M+ samples. Also architected the visualization pipeline for those 1M samples across images, JSON, tables and pose data.</p></div>
+      </details>
+      <details>
+        <summary><span class="no">08</span><span class="name">Gait characterization from video</span><span class="tags">Patent · pose · IK</span><span class="yr">2021 – 23</span><span class="plus">+</span></summary>
+        <div class="body"><span></span><p>3D human pose estimation and gait characterization from monocular video, using CNN backbones and inverse kinematics. Granted as US Patent 12,303,255 in May 2025.</p><a href="https://patents.google.com/patent/US12303255B1/">Read the patent ↗</a></div>
+      </details>
+      <details>
+        <summary><span class="no">09</span><span class="name">HuBe.ai</span><span class="tags">Cloud · behaviour analytics</span><span class="yr">2021 – 23</span><span class="plus">+</span></summary>
+        <div class="body"><span></span><p>Human-behaviour analytics APIs for face and body analysis, emotion, gesture and activity recognition, used for proctoring and security.</p><a href="https://multicorewareinc.com/what-we-do/ai-applications-tools/hube-ai/">Product page ↗</a></div>
+      </details>
+      <details>
+        <summary><span class="no">10</span><span class="name">TaraXL Stereo Vision SDK</span><span class="tags">C++ · CUDA · SLAM</span><span class="yr">2018 – 20</span><span class="plus">+</span></summary>
+        <div class="body"><span></span><p>The SDK for e-con Systems' TaraXL stereo camera: calibration, stereo matching, depth estimation and SLAM on NVIDIA hardware.</p><a href="https://github.com/econsystems/taraxl-tools">GitHub ↗</a></div>
+      </details>
+      <details>
+        <summary><span class="no">11</span><span class="name">eSOMGears</span><span class="tags">OTA · Linux · Android</span><span class="yr">2017 – 18</span><span class="plus">+</span></summary>
+        <div class="body"><span></span><p>A cloud-based over-the-air firmware update product for Linux and Android System-on-Module devices.</p><a href="https://www.e-consystems.com/blog/system-on-module-som/launching-esomgears-ota-firmware-upgrade-solution/">Launch post ↗</a></div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="experience">
+  <div class="wrap">
+    <div class="head rv">
+      <div><div class="label">Experience</div><h2>Three companies, <em>one thread</em></h2></div>
+      <p>Each move went one layer up: from camera SDKs, to the models on top of them, to the agents that now use those models.</p>
+    </div>
+
+    <div class="timeline">
+      <div class="job rv">
+        <div class="co">MulticoreWare India Pvt. Ltd.<small>Mar 2021 – Present</small></div>
+        <div>
+          <div class="role"><div class="rt"><h3>Senior Technical Lead</h3><span class="when">Apr 2025 – Present</span></div>
+            <ul><li>Agentic AI pipelines on AMD Instinct MI300X GPUs; receipt and returns validation; Site Safety Watch.</li>
+                <li>Lead the MotionAI engineering team and a team of 5–6 engineers.</li></ul></div>
+          <div class="role"><div class="rt"><h3>Technical Lead</h3><span class="when">Apr 2023 – Apr 2025</span></div>
+            <ul><li>RetailSentry AI on AMD Ryzen Embedded; pose and gait-event models at 92% on 1M+ samples.</li>
+                <li>Technical lead for the UI/UX layers of LipSync and PerfAlign; led a primary customer project for 4 years across 10+ releases.</li></ul></div>
+          <div class="role"><div class="rt"><h3>Senior Software Engineer, CV/ML</h3><span class="when">Mar 2021 – Apr 2023</span></div>
+            <ul><li>Gait characterization from monocular video, now a US patent; HuBe.ai behaviour-analytics APIs.</li>
+                <li>Led two internal research projects to submission, including EvoPrunerPool.</li></ul></div>
+        </div>
+      </div>
+      <div class="job rv">
+        <div class="co">Mobiveil India Pvt. Ltd.<small>Jan 2020 – Feb 2021</small></div>
+        <div>
+          <div class="role"><div class="rt"><h3>Software Engineer, ML/DL</h3><span class="when">Jan 2020 – Feb 2021</span></div>
+            <ul><li>Set up the ML team's training pipelines, data tooling and model development workflow.</li>
+                <li>Pedestrian detection, object detection and parking-occupancy models for autonomous navigation.</li></ul></div>
+        </div>
+      </div>
+      <div class="job rv">
+        <div class="co">e-con Systems India Pvt. Ltd.<small>Jan 2017 – Jan 2020</small></div>
+        <div>
+          <div class="role"><div class="rt"><h3>Project Engineer, CV/Stereo Vision</h3><span class="when">Apr 2018 – Jan 2020</span></div>
+            <ul><li>TaraXL Stereo Vision SDK in C++/CUDA; benchmarked stereo matching for real-time edge use.</li></ul></div>
+          <div class="role"><div class="rt"><h3>Project Engineer, Software</h3><span class="when">May 2017 – Mar 2018</span></div>
+            <ul><li>eSOMGears, a cloud-based OTA firmware update product for System-on-Module devices.</li></ul></div>
+          <div class="role"><div class="rt"><h3>Intern, Embedded Programming</h3><span class="when">Jan 2017 – Apr 2017</span></div></div>
+        </div>
+      </div>
+    </div>
+    <p class="more rv">The full detail is in the <a href="Madhusoodhan-Sathya-Resume.pdf" download>resume (PDF)</a>.</p>
+  </div>
+</section>
+
+<section class="block" id="research">
+  <div class="wrap">
+    <div class="head rv">
+      <div><div class="label">Research and recognition</div><h2>On the <em>record</em></h2></div>
+      <p>B.Tech, Information Technology, Sri Sairam Institute of Technology, 2013 – 2017.</p>
+    </div>
+    <div class="research">
+      <a class="card paper rv" href="https://patents.google.com/patent/US12303255B1/">
+        <div><div class="label">US Patent · May 2025</div><h3>Video-based gait characterization</h3>
+          <p>US 12,303,255 B1. Characterizing human gait from monocular video using 3D pose estimation.</p></div>
+        <span class="go">patents.google.com</span>
+      </a>
+      <a class="card paper rv" href="https://dl.acm.org/doi/10.1145/3583133.3596333">
+        <div><div class="label">ACM · GECCO '23 Companion</div><h3>EvoPrunerPool</h3>
+          <p>Evolutionary search for CNN pruning sequences. NEWK Workshop, GECCO '23.</p></div>
+        <span class="go">dl.acm.org</span>
+      </a>
+      <div class="card awards rv">
+        <div class="label">Awards · MulticoreWare</div>
+        <ol>
+          <li><span>Customer Delight Champion</span><span>Nov 2026</span></li>
+          <li><span>GEM (Going Extra Mile)</span><span>Feb 2022</span></li>
+          <li><span>Spot Award</span><span>Jun 2021</span></li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="lab">
+  <div class="wrap">
+    <div class="head rv">
+      <div><div class="label">After hours</div><h2>The <em>local lab</em></h2></div>
+      <p>In my own time I try out open agent apps and coding harnesses with open models, and tune models and
+         runtimes for the best performance on Apple Silicon.</p>
+    </div>
+    <div class="lab rv">
+      <div><h3>Harnesses</h3><ul><li>Claude Code</li><li>OpenCode</li><li>OpenBots</li><li>Hermes</li><li>Pi</li><li>DeepSeek harness</li></ul></div>
+      <div><h3>Models</h3><ul><li>Qwen</li><li>Gemma</li><li>Llama</li></ul></div>
+      <div><h3>Runtimes</h3><ul><li>llama.cpp</li><li>vLLM</li><li>Ollama</li><li>LM Studio</li><li>oMLX</li><li>Splash</li><li>Unsloth</li></ul></div>
+      <div><h3>Day job stack</h3><ul><li>Python, C++, CUDA</li><li>PyTorch, OpenCV</li><li>ONNX, TensorRT</li><li>WebGPU</li><li>SAM 3, HMR</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="wrap">
+    <div class="label">Contact</div>
+    <p class="big"><a href="mailto:madhusoodhans1412@gmail.com">madhusoodhans1412<br>@gmail.com</a></p>
+    <div class="row">
+      <a class="btn" href="https://www.linkedin.com/in/madhusoodhan1412/"><svg viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>linkedin.com/in/madhusoodhan1412</a>
+      <a class="btn" href="https://github.com/madhusoodhans"><svg viewBox="0 0 24 24"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>github.com/madhusoodhans</a>
+      <a class="btn" href="Madhusoodhan-Sathya-Resume.pdf" download><svg viewBox="0 0 24 24"><path d="M14 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/></svg>Resume (PDF)</a>
+    </div>
+    <div class="base"><span>Madhusoodhan Sathya · Chennai, India</span><span>Built by hand, no templates</span></div>
+  </div>
+</footer>
+
+<script>
+// Sticky nav border
+const nav = document.getElementById('nav');
+addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 8), { passive: true });
+
+// Reveal on scroll
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0.12 });
+document.querySelectorAll('.rv').forEach(el => io.observe(el));
+
+// Gait viewport
+(() => {
+  const cv = document.getElementById('gait'), vp = document.getElementById('viewport');
+  const ctx = cv.getContext('2d');
+  const ev = document.getElementById('event');
+  const hPhase = document.getElementById('h-phase'), hLk = document.getElementById('h-lk'), hRk = document.getElementById('h-rk');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let W = 0, H = 0, dpr = 1;
+  function size() {
+    dpr = Math.min(devicePixelRatio || 1, 2);
+    const r = vp.getBoundingClientRect(); W = r.width; H = r.height;
+    cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  size(); addEventListener('resize', size);
+
+  let yaw = -0.75, dragging = false, lastX = 0, userYaw = 0;
+  vp.addEventListener('pointerdown', e => { dragging = true; lastX = e.clientX; vp.setPointerCapture(e.pointerId); });
+  vp.addEventListener('pointermove', e => { if (!dragging) return; userYaw += (e.clientX - lastX) * 0.01; lastX = e.clientX; });
+  addEventListener('pointerup', () => dragging = false);
+
+  const L1 = 0.44, L2 = 0.43, CYC = 1.11; // ~108 steps/min
+  const TAU = Math.PI * 2;
+  function leg(p, side) {
+    const a = TAU * p;
+    const hip = 0.42 * Math.sin(a);
+    const kneeFlex = 0.1 + 1.05 * Math.pow(Math.max(0, Math.cos(TAU * (p - 0.93))), 3);
+    const shank = hip - kneeFlex;
+    return { hip, kneeFlex, shank, side };
+  }
+  function pose(t) {
+    const phi = (t / CYC) % 1;
+    const legs = [leg(phi, -1), leg((phi + 0.5) % 1, 1)];
+    const drop = l => L1 * Math.cos(l.hip) + L2 * Math.cos(l.shank);
+    const pelvisY = Math.max(drop(legs[0]), drop(legs[1])) + 0.07;
+    const J = {};
+    J.pelvis = [0, pelvisY, 0];
+    legs.forEach(l => {
+      const s = l.side < 0 ? 'L' : 'R';
+      const hip = [l.side * 0.1, pelvisY, 0];
+      const knee = [hip[0], hip[1] - L1 * Math.cos(l.hip), L1 * Math.sin(l.hip)];
+      const ankle = [hip[0], knee[1] - L2 * Math.cos(l.shank), knee[2] + L2 * Math.sin(l.shank)];
+      const fa = 0.35 * l.shank;
+      const toe = [hip[0], Math.max(0.01, ankle[1] - 0.05 - 0.12 * Math.sin(fa)), ankle[2] + 0.16 * Math.cos(fa)];
+      J[s + 'hip'] = hip; J[s + 'knee'] = knee; J[s + 'ankle'] = ankle; J[s + 'toe'] = toe;
+    });
+    const sway = 0.012 * Math.sin(TAU * phi);
+    J.chest = [sway, pelvisY + 0.32, 0.03];
+    J.neck = [sway, pelvisY + 0.52, 0.04];
+    J.head = [sway, pelvisY + 0.66, 0.05];
+    [[-1, 'L', legs[1]], [1, 'R', legs[0]]].forEach(([side, s, opp]) => {
+      const sh = [side * 0.19 + sway, pelvisY + 0.48, 0.03];
+      const sa = 0.55 * opp.hip;
+      const ef = 0.35 + 0.25 * Math.max(0, Math.sin(opp.hip * 3));
+      const el = [sh[0], sh[1] - 0.29 * Math.cos(sa), sh[2] + 0.29 * Math.sin(sa)];
+      const wr = [sh[0], el[1] - 0.26 * Math.cos(sa + ef), el[2] + 0.26 * Math.sin(sa + ef)];
+      J[s + 'sh'] = sh; J[s + 'el'] = el; J[s + 'wr'] = wr;
+    });
+    return { J, phi, legs };
+  }
+  const bones = [['pelvis','chest'],['chest','neck'],['neck','head'],['Lhip','Rhip'],['Lsh','Rsh'],['neck','Lsh'],['neck','Rsh'],
+    ['Lhip','Lknee'],['Lknee','Lankle'],['Lankle','Ltoe'],['Rhip','Rknee'],['Rknee','Rankle'],['Rankle','Rtoe'],
+    ['Lsh','Lel'],['Lel','Lwr'],['Rsh','Rel'],['Rel','Rwr'],['pelvis','Lhip'],['pelvis','Rhip']];
+
+  function proj(p, yw) {
+    const c = Math.cos(yw), s = Math.sin(yw);
+    const x = p[0] * c - p[2] * s, z = p[0] * s + p[2] * c;
+    const D = 3.4, f = H * 1.32, d = D - z;
+    return [W / 2 + f * x / d, H * 0.47 - f * (p[1] - 0.85) / d, d];
+  }
+
+  const trails = { L: [], R: [] };
+  const prevP = { L: null, R: null };
+  let evTimer = 0, flash = [];
+  function fire(text, at) { ev.textContent = text; ev.classList.add('on'); clearTimeout(evTimer); evTimer = setTimeout(() => ev.classList.remove('on'), 700); flash.push({ at, life: 1 }); }
+
+  function draw(t) {
+    yaw += dragging ? 0 : 0.0016;
+    const yw = yaw + userYaw;
+    const { J, phi, legs } = pose(t);
+    ctx.clearRect(0, 0, W, H);
+
+    // floor grid, scrolling backward like a treadmill
+    const speed = 1.25, off = (t * speed) % 0.25;
+    ctx.lineWidth = 1;
+    for (let i = -4; i <= 4; i++) {
+      const x = i * 0.25;
+      const a = proj([x, 0, -1.1], yw), b = proj([x, 0, 1.1], yw);
+      ctx.strokeStyle = 'rgba(243,240,232,0.07)'; ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke();
+    }
+    for (let j = -5; j <= 5; j++) {
+      const z = j * 0.25 - off + 0.125;
+      if (Math.abs(z) > 1.1) continue;
+      const a = proj([-1, 0, z], yw), b = proj([1, 0, z], yw);
+      const alpha = 0.1 * (1 - Math.abs(z) / 1.1);
+      ctx.strokeStyle = `rgba(243,240,232,${alpha.toFixed(3)})`; ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke();
+    }
+
+    // events: heel strike at hip max forward (p=0.25), toe off at p≈0.66
+    legs.forEach(l => {
+      const s = l.side < 0 ? 'L' : 'R';
+      const p = l.side < 0 ? phi : (phi + 0.5) % 1;
+      const pp = prevP[s];
+      if (pp !== null) {
+        const crossed = (x) => (pp < x && p >= x) || (pp > p && (x > pp || x <= p));
+        if (crossed(0.25)) fire(s + ' heel strike', J[s + 'ankle']);
+        if (crossed(0.66)) fire(s + ' toe off', J[s + 'toe']);
+      }
+      prevP[s] = p;
+      const pa = proj(J[s + 'ankle'], yw);
+      trails[s].push([J[s + 'ankle'][0], J[s + 'ankle'][1], J[s + 'ankle'][2]]);
+      if (trails[s].length > 46) trails[s].shift();
+      trails[s].forEach((q, i) => { q[2] -= speed / 60 * (dragging ? 1 : 1); });
+      trails[s].forEach((q, i) => {
+        const r = proj(q, yw);
+        ctx.fillStyle = `rgba(255,79,31,${(i / trails[s].length * 0.35).toFixed(3)})`;
+        ctx.beginPath(); ctx.arc(r[0], r[1], 1.6, 0, TAU); ctx.fill();
+      });
+    });
+
+    // ground shadow
+    const sh = proj([0, 0, 0], yw);
+    ctx.fillStyle = 'rgba(0,0,0,0.35)'; ctx.beginPath(); ctx.ellipse(sh[0], sh[1], W * 0.09, W * 0.022, 0, 0, TAU); ctx.fill();
+
+    // bones, far to near
+    const P = {}; for (const k in J) P[k] = proj(J[k], yw);
+    const order = bones.map(b => [b, (P[b[0]][2] + P[b[1]][2]) / 2]).sort((a, b) => b[1] - a[1]);
+    order.forEach(([b]) => {
+      const a = P[b[0]], c = P[b[1]];
+      const left = b[0][0] === 'L' || b[1][0] === 'L';
+      ctx.strokeStyle = left ? 'rgba(243,240,232,0.55)' : 'rgba(243,240,232,0.95)';
+      ctx.lineWidth = 2.2; ctx.lineCap = 'round';
+      ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(c[0], c[1]); ctx.stroke();
+    });
+    // head
+    const hd = P.head; ctx.strokeStyle = 'rgba(243,240,232,0.95)'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.arc(hd[0], hd[1] - 4, H * 0.032, 0, TAU); ctx.stroke();
+    // joints
+    for (const k in P) {
+      if (k === 'head') continue;
+      const p = P[k]; const key = /knee|ankle|hip/.test(k);
+      ctx.fillStyle = key ? '#ff4f1f' : '#f3f0e8';
+      ctx.beginPath(); ctx.arc(p[0], p[1], key ? 3.6 : 2.6, 0, TAU); ctx.fill();
+    }
+    // knee labels
+    ['L', 'R'].forEach((s, i) => {
+      const p = P[s + 'knee'], deg = Math.round(legs[i].kneeFlex * 57.3);
+      ctx.font = '10px "Geist Mono", monospace'; ctx.fillStyle = 'rgba(243,240,232,0.6)';
+      const right = p[0] >= (P.Lknee[0] + P.Rknee[0]) / 2 && s === 'R' || p[0] > (P.Lknee[0] + P.Rknee[0]) / 2 && s === 'L';
+      ctx.textAlign = right ? 'left' : 'right';
+      ctx.fillText(`${s}_KNEE ${deg}°`, p[0] + (right ? 10 : -10), p[1] + 3);
+      ctx.textAlign = 'left';
+    });
+    // event rings
+    flash = flash.filter(f => f.life > 0);
+    flash.forEach(f => {
+      const p = proj([f.at[0], 0.01, f.at[2]], yw);
+      ctx.strokeStyle = `rgba(255,79,31,${f.life.toFixed(2)})`; ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.ellipse(p[0], p[1], 6 + (1 - f.life) * 26, 2 + (1 - f.life) * 7, 0, 0, TAU); ctx.stroke();
+      f.life -= 0.03;
+    });
+
+    hPhase.textContent = phi.toFixed(2);
+    hLk.textContent = Math.round(legs[0].kneeFlex * 57.3) + '°';
+    hRk.textContent = Math.round(legs[1].kneeFlex * 57.3) + '°';
+  }
+
+  if (reduce) { draw(0.3); return; }
+  const t0 = performance.now();
+  let visible = true;
+  new IntersectionObserver(e => visible = e[0].isIntersecting).observe(vp);
+  (function loop(now) { if (visible) draw((now - t0) / 1000); requestAnimationFrame(loop); })(t0);
+})();
+</script>
+</body>
+</html>
